@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AgentSphere API",
+    "version": "1.0.0",
+    "description": "Multi-Tenant AI Agent, Knowledge & Workflow Automation Platform API"
+  },
+  "servers": [{ "url": "http://localhost:4000/api/v1" }],
+  "paths": {
+    "/auth/login": { "post": { "summary": "Authenticate user and issue JWT" } },
+    "/auth/register": { "post": { "summary": "Register user and create organization" } },
+    "/agents": { "get": { "summary": "List tenant agents" }, "post": { "summary": "Create agent" } },
+    "/prompts": { "get": { "summary": "List prompts" }, "post": { "summary": "Create prompt" } },
+    "/tools": { "get": { "summary": "List tools" }, "post": { "summary": "Register tool" } },
+    "/knowledge/upload": { "post": { "summary": "Upload and index document" } },
+    "/knowledge/search": { "get": { "summary": "Tenant-scoped knowledge search" } },
+    "/executions": { "get": { "summary": "List execution traces" }, "post": { "summary": "Execute agent" } },
+    "/approvals/{id}/decide": { "post": { "summary": "Approve or reject paused execution" } },
+    "/usage": { "get": { "summary": "Get tenant usage, quotas, and subscription" } },
+    "/audit-logs": { "get": { "summary": "Query tenant audit logs" } }
+  }
+}

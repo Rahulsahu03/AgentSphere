@@ -1,0 +1,25 @@
+{
+  "name": "agentsphere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AgentSphere — Multi-Tenant AI Agent, Knowledge & Workflow Automation Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:worker": "npm --workspace=apps/worker run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=packages/validation run build && npm --workspace=packages/database run build && npm --workspace=apps/api run build && npm --workspace=apps/worker run build && npm --workspace=apps/web run build",
+    "test": "npm --workspace=packages/validation run test && npm --workspace=apps/api run test && npm --workspace=apps/web run test",
+    "lint": "npm --workspace=apps/api run lint && npm --workspace=apps/web run lint",
+    "db:generate": "npx prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "npx prisma migrate deploy --schema=prisma/schema.prisma",
+    "db:seed": "npx tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

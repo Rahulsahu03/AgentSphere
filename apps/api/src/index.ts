@@ -1,0 +1,21 @@
+import 'dotenv/config';
+import { createApp } from './app';
+import { prisma } from '@agentsphere/database';
+
+const PORT = Number(process.env.PORT || 4000);
+const app = createApp();
+
+const server = app.listen(PORT, () => {
+  console.log(`AgentSphere API listening on port ${PORT}`);
+});
+
+async function shutdown() {
+  console.log('Shutting down AgentSphere API gracefully...');
+  server.close(async () => {
+    await prisma.$disconnect();
+    process.exit(0);
+  });
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
