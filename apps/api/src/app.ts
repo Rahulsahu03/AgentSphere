@@ -45,4 +45,10 @@ export function createApp() {
   return app;
 }
 
-export default createApp();
+const app = createApp();
+export default app;
+if (typeof module !== 'undefined') {
+  module.exports = app;
+  module.exports.createApp = createApp;
+  module.exports.default = app;
+}
