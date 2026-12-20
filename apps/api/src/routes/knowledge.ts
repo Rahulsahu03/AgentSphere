@@ -128,7 +128,7 @@ router.get('/search', requirePermission('knowledge:read'), async (req, res, next
 router.delete('/documents/:id', requirePermission('knowledge:write'), async (req, res, next) => {
   try {
     const doc = await prisma.document.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!doc) throw new AppError(404, 'NOT_FOUND', 'Document not found');
     await prisma.document.delete({ where: { id: doc.id } });

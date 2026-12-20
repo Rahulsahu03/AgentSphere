@@ -25,7 +25,7 @@ router.post('/:id/decide', requirePermission('approvals:decide'), async (req, re
   try {
     const data = approvalDecisionSchema.parse(req.body);
     const approval = await prisma.approval.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!approval) throw new AppError(404, 'NOT_FOUND', 'Approval not found');
     if (approval.status !== ApprovalStatus.PENDING) {

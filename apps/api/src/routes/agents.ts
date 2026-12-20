@@ -72,7 +72,7 @@ router.post('/', requirePermission('agents:write'), async (req, res, next) => {
 router.get('/:id', requirePermission('agents:read'), async (req, res, next) => {
   try {
     const agent = await prisma.agent.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
       include: { versions: { orderBy: { version: 'desc' } } },
     });
     if (!agent) throw new AppError(404, 'NOT_FOUND', 'Agent not found');
@@ -85,7 +85,7 @@ router.get('/:id', requirePermission('agents:read'), async (req, res, next) => {
 router.delete('/:id', requirePermission('agents:write'), async (req, res, next) => {
   try {
     const existing = await prisma.agent.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!existing) throw new AppError(404, 'NOT_FOUND', 'Agent not found');
 

@@ -52,7 +52,7 @@ router.post('/', requirePermission('executions:run'), async (req, res, next) => 
 router.post('/:id/cancel', requirePermission('executions:run'), async (req, res, next) => {
   try {
     const exec = await prisma.execution.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!exec) throw new AppError(404, 'NOT_FOUND', 'Execution not found');
     if (['COMPLETED', 'FAILED', 'CANCELLED'].includes(exec.status)) {

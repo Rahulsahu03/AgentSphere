@@ -64,12 +64,12 @@ router.post('/', requirePermission('prompts:write'), async (req, res, next) => {
 router.post('/:id/versions', requirePermission('prompts:write'), async (req, res, next) => {
   try {
     const prompt = await prisma.prompt.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
       include: { versions: { orderBy: { version: 'desc' }, take: 1 } },
     });
     if (!prompt) throw new AppError(404, 'NOT_FOUND', 'Prompt not found');
 
-    const nextVer = (prompt.versions[0]?.version || 0) + 1;
+    const nextVer = ((prompt as any).versions?.[0]?.version || 0) + 1;
     const version = await prisma.promptVersion.create({
       data: {
         promptId: prompt.id,
@@ -94,12 +94,12 @@ router.post('/:id/versions', requirePermission('prompts:write'), async (req, res
 router.post('/:id/rollback/:versionId', requirePermission('prompts:write'), async (req, res, next) => {
   try {
     const prompt = await prisma.prompt.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!prompt) throw new AppError(404, 'NOT_FOUND', 'Prompt not found');
 
     const target = await prisma.promptVersion.findFirst({
-      where: { id: req.params.versionId, promptId: prompt.id },
+      where: { id: String(req.params.versionId), promptId: prompt.id },
     });
     if (!target) throw new AppError(404, 'NOT_FOUND', 'Target version not found');
 

@@ -34,9 +34,9 @@ router.post('/providers/:id/credentials', requirePermission('tenant:update'), as
     const { apiKey } = req.body;
     const encryptedKey = encryptSecret(apiKey);
     const cred = await prisma.providerCredential.upsert({
-      where: { tenantId_providerId: { tenantId: req.auth!.tenantId, providerId: req.params.id } },
+      where: { tenantId_providerId: { tenantId: req.auth!.tenantId, providerId: String(req.params.id) } },
       update: { encryptedKey },
-      create: { tenantId: req.auth!.tenantId, providerId: req.params.id, encryptedKey },
+      create: { tenantId: req.auth!.tenantId, providerId: String(req.params.id), encryptedKey },
     });
     res.json({ success: true, data: { id: cred.id, configured: true } });
   } catch (err) {

@@ -71,7 +71,7 @@ router.post('/', requirePermission('tools:write'), async (req, res, next) => {
 router.patch('/:id/toggle', requirePermission('tools:write'), async (req, res, next) => {
   try {
     const tool = await prisma.tool.findFirst({
-      where: { id: req.params.id, tenantId: req.auth!.tenantId },
+      where: { id: String(req.params.id), tenantId: req.auth!.tenantId },
     });
     if (!tool) throw new AppError(404, 'NOT_FOUND', 'Tool not found');
 
