@@ -112,7 +112,7 @@ export async function runAgentExecution(params: {
     let completionTokens = 64;
 
     try {
-      const gwRes = await fetch(`${AI_GATEWAY_URL}/v1/chat/completions`, {
+      const gwRes = await fetch(new URL('/v1/chat/completions', AI_GATEWAY_URL), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
