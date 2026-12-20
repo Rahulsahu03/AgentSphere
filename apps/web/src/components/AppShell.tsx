@@ -10,17 +10,17 @@ import {
 import { getUserSession } from '@/lib/api';
 
 const NAV_ITEMS = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/agents', label: 'Agent Builder', icon: Bot },
-  { href: '/prompts', label: 'Prompt Studio', icon: FileText },
-  { href: '/workflows', label: 'Workflow Builder', icon: GitBranch },
-  { href: '/tools', label: 'Tool Registry', icon: Wrench },
-  { href: '/knowledge', label: 'Knowledge Base', icon: Database },
-  { href: '/playground', label: 'AI Playground', icon: Play },
-  { href: '/executions', label: 'Execution Traces', icon: Activity },
-  { href: '/approvals', label: 'Human Approvals', icon: CheckSquare },
-  { href: '/billing', label: 'Usage & Billing', icon: CreditCard },
-  { href: '/audit', label: 'Audit & Security', icon: Shield },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER', 'WORKFLOW_OPERATOR', 'AUDITOR', 'PLATFORM_ADMIN'] },
+  { href: '/agents', label: 'Agent Builder', icon: Bot, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER'] },
+  { href: '/prompts', label: 'Prompt Studio', icon: FileText, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER'] },
+  { href: '/workflows', label: 'Workflow Builder', icon: GitBranch, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER', 'WORKFLOW_OPERATOR'] },
+  { href: '/tools', label: 'Tool Registry', icon: Wrench, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER'] },
+  { href: '/knowledge', label: 'Knowledge Base', icon: Database, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER'] },
+  { href: '/playground', label: 'AI Playground', icon: Play, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER', 'WORKFLOW_OPERATOR'] },
+  { href: '/executions', label: 'Execution Traces', icon: Activity, roles: ['ORGANIZATION_OWNER', 'AI_BUILDER', 'WORKFLOW_OPERATOR', 'AUDITOR', 'PLATFORM_ADMIN'] },
+  { href: '/approvals', label: 'Human Approvals', icon: CheckSquare, roles: ['ORGANIZATION_OWNER', 'WORKFLOW_OPERATOR'] },
+  { href: '/billing', label: 'Usage & Billing', icon: CreditCard, roles: ['ORGANIZATION_OWNER', 'AUDITOR', 'PLATFORM_ADMIN'] },
+  { href: '/audit', label: 'Audit & Security', icon: Shield, roles: ['ORGANIZATION_OWNER', 'AUDITOR', 'PLATFORM_ADMIN'] },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => !session.tenant?.role || item.roles.includes(session.tenant.role)).map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
             return (
